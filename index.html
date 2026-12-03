@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokinori — crispy grilled seaweed snacks in the Philippines</title>
+<meta name="description" content="Tokinori Panggang is a crispy grilled seaweed snack, imported from Indonesia and distributed in the Philippines by Swift Grub Marketing OPC. Find it on Lazada, TikTok Shop and at O!Save stores.">
+<meta property="og:title" content="Tokinori — crispy grilled seaweed snacks">
+<meta property="og:description" content="Thin, crunchy sheets of grilled seaweed in Original and Balado. Now in the Philippines.">
+<meta property="og:url" content="https://tokinori.ph/">
+<meta name="theme-color" content="#0F2A1E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='3' fill='%230F2A1E'/%3E%3Cpath d='M7 12h18M7 16h18M7 20h18' stroke='%235E8F63' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nori:#0F2A1E;      /* dried seaweed, near-black green */
+    --kelp:#5E8F63;      /* sheen on a toasted sheet */
+    --brine:#E9EFEA;     /* pale sea-salt green */
+    --white:#FFFFFF;
+    --chili:#D23A1F;     /* balado */
+    --toast:#E7B04A;     /* grill-mark gold */
+    --ink:#132018;
+    --display:"Bricolage Grotesque", system-ui, sans-serif;
+    --body:"Instrument Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--white);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--toast);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- top bar ---------- */
+  .bar{background:var(--nori);color:var(--brine)}
+  .bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--white)}
+  .bar nav{display:flex;gap:28px;font-size:15px}
+  .bar nav a{text-decoration:none;opacity:.85}
+  .bar nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+  /* ---------- hero: the sheet ---------- */
+  .hero{background:var(--nori);color:var(--white);overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:96px}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,7.2vw,92px);line-height:.95;letter-spacing:-.035em;margin:0 0 28px}
+  .hero p{max-width:30em;color:var(--brine);font-size:20px;margin:0 0 36px}
+  .btns{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-block;font-weight:600;font-size:16px;padding:14px 22px;border-radius:999px;text-decoration:none;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-solid{background:var(--toast);color:var(--nori)}
+  .btn-line{border:1.5px solid rgba(233,239,234,.5);color:var(--white)}
+
+  /* a stack of crispy nori sheets, drawn in CSS */
+  .stack{position:relative;height:420px}
+  .sheet{position:absolute;width:300px;height:210px;border-radius:10px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 13px, rgba(231,176,74,.22) 13px 15px),
+      radial-gradient(120% 90% at 30% 20%, #2C5A3E 0%, #183B29 55%, #0B2016 100%);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06);
+    left:50%;top:50%}
+  .sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;
+    background:radial-gradient(circle at 70% 30%, rgba(255,255,255,.12) 0 1px, transparent 2px) 0 0/9px 11px,
+               radial-gradient(circle at 20% 70%, rgba(255,255,255,.08) 0 1px, transparent 2px) 0 0/13px 7px;
+    mix-blend-mode:screen}
+  .s1{transform:translate(-62%,-74%) rotate(-14deg)}
+  .s2{transform:translate(-44%,-50%) rotate(6deg)}
+  .s3{transform:translate(-30%,-22%) rotate(-4deg)}
+  .crumb{position:absolute;width:14px;height:10px;border-radius:3px;background:#1E4430}
+  .c1{left:12%;top:78%;transform:rotate(30deg)} .c2{left:84%;top:16%;transform:rotate(-20deg);width:10px}
+  .c3{left:76%;top:86%;transform:rotate(60deg);width:8px;height:7px}
+  @media (prefers-reduced-motion:no-preference){
+    .sheet{animation:drop .9s cubic-bezier(.2,.8,.2,1) both}
+    .s1{animation-delay:.05s}.s2{animation-delay:.18s}.s3{animation-delay:.31s}
+    @keyframes drop{from{opacity:0;margin-top:-60px}to{opacity:1;margin-top:0}}
+  }
+
+  /* ---------- what it is ---------- */
+  .about{padding:96px 0 40px}
+  .about .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:-.025em;margin:0}
+  .about p{margin:0 0 18px;max-width:36em}
+
+  /* ---------- flavours: packets ---------- */
+  .flavours{padding:56px 0 96px}
+  .flavours h2{margin-bottom:36px}
+  .packs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pack{border-radius:20px;padding:36px 36px 40px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .pack h3{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,64px);letter-spacing:-.03em;line-height:1;margin:0 0 12px}
+  .pack p{margin:0;max-width:24em}
+  .pack .kind{font-size:15px;font-weight:600;margin-bottom:auto;padding-bottom:40px;opacity:.85}
+  .original{background:var(--brine);color:var(--nori)}
+  .balado{background:var(--chili);color:var(--white)}
+  .pack::before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:140px;border-radius:10px;transform:rotate(-12deg);opacity:.16;
+    background:repeating-linear-gradient(0deg,transparent 0 12px,currentColor 12px 14px)}
+
+  /* ---------- where to buy ---------- */
+  .buy{background:var(--brine);padding:88px 0}
+  .buy .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+  .shops{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--nori)}
+  .shops li{border-bottom:1.5px solid var(--nori)}
+  .shops a,.shops span{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 2px;text-decoration:none}
+  .shops strong{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em}
+  .shops em{font-style:normal;font-size:16px;color:#3C5446}
+  .shops a:hover strong{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+
+  /* ---------- trade ---------- */
+  .trade{background:var(--nori);color:var(--white);padding:96px 0}
+  .trade .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:end}
+  .trade p{color:var(--brine);max-width:34em;margin:20px 0 0}
+  .mail{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em;color:var(--toast);text-decoration:none;word-break:break-word}
+  .mail:hover{text-decoration:underline;text-underline-offset:6px}
+  .trade small{display:block;color:var(--brine);font-size:15px;margin-top:10px}
+
+  footer{padding:40px 0;font-size:15px;color:#4A5E52}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+  @media (max-width:860px){
+    .hero .wrap,.about .wrap,.buy .wrap,.trade .wrap{grid-template-columns:1fr}
+    .stack{height:300px;order:-1}
+    .sheet{width:220px;height:154px}
+    .hero .wrap{padding-top:32px;padding-bottom:72px}
+    .packs{grid-template-columns:1fr}
+    .bar nav{gap:18px}
+    .bar nav a.hide-sm{display:none}
+    .about,.flavours,.buy,.trade{padding-top:64px;padding-bottom:64px}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">Tokinori</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#flavours">Flavours</a>
+      <a href="#buy">Where to buy</a>
+      <a href="#trade">For retailers</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Grilled seaweed, cut into a crunch.</h1>
+        <p>Tokinori Panggang is a thin, crispy grilled seaweed snack from Indonesia. Light enough for the afternoon, salty enough to finish the whole pack.</p>
+        <div class="btns">
+          <a class="btn btn-solid" href="#buy">Where to buy</a>
+          <a class="btn btn-line" href="#trade">Stock Tokinori in your store</a>
+        </div>
+      </div>
+      <div class="stack" aria-hidden="true">
+        <div class="sheet s1"></div><div class="sheet s2"></div><div class="sheet s3"></div>
+        <span class="crumb c1"></span><span class="crumb c2"></span><span class="crumb c3"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <h2>What Tokinori is</h2>
+      <div>
+        <p><em>Panggang</em> means grilled. Each sheet of seaweed is seasoned and grilled until it snaps, then packed in small snack portions you can keep in a bag, a desk drawer or a lunchbox.</p>
+        <p>Tokinori is made in Indonesia and brought to the Philippines by Swift Grub Marketing OPC, which imports and distributes it nationwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flavours" id="flavours">
+    <div class="wrap">
+      <h2>Two flavours</h2>
+      <div class="packs">
+        <article class="pack original">
+          <span class="kind">Tokinori Panggang</span>
+          <div>
+            <h3>Original</h3>
+            <p>Lightly salted and toasted. The plain, savoury crunch of the seaweed itself.</p>
+          </div>
+        </article>
+        <article class="pack balado">
+          <span class="kind">Tokinori Panggang</span>
+          <div>
+            <h3>Balado</h3>
+            <p>Seasoned with balado, the sweet-spicy Indonesian chili blend. A slow heat that builds pack by pack.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="buy" id="buy">
+    <div class="wrap">
+      <h2>Where to buy</h2>
+      <ul class="shops">
+        <li><a href="https://www.lazada.com.ph/catalog/?q=tokinori" target="_blank" rel="noopener"><strong>Lazada</strong><em>Order online</em></a></li>
+        <li><a href="https://www.tiktok.com/search?q=tokinori" target="_blank" rel="noopener"><strong>TikTok Shop</strong><em>Order online</em></a></li>
+        <li><span><strong>O!Save</strong><em>Select stores</em></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trade" id="trade">
+    <div class="wrap">
+      <div>
+        <h2>For retailers and distributors</h2>
+        <p>Supermarkets, convenience stores, sari-sari wholesalers and resellers can order by the case. Tell us where your store is and the volume you need, and we'll send pricing and delivery terms.</p>
+      </div>
+      <div>
+        <a class="mail" href="mailto:sales@tokinori.ph">sales@tokinori.ph</a>
+        <small>General questions: <a href="mailto:hello@tokinori.ph">hello@tokinori.ph</a></small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Distributed in the Philippines by Swift Grub Marketing OPC, Valenzuela, Metro Manila</span>
+    <span>© 2026 Tokinori Philippines</span>
+  </div>
+</footer>
+
+</body>
+</html>
